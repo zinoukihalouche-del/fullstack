@@ -108,6 +108,17 @@ const Home = () => {
                             font-weight: 800 !important;
                             margin: 0 0 5px 0 !important;
                         }
+                        .border-b > div {
+                            min-width: 0 !important;
+                        }
+                        #procedure-content h2,
+                        #procedure-content h3,
+                        #procedure-content p,
+                        #procedure-content span,
+                        #procedure-content div {
+                            overflow-wrap: anywhere !important;
+                            word-break: break-word !important;
+                        }
                         .text-sm {
                             font-size: 12px !important;
                             color: #64748b !important;
@@ -355,42 +366,42 @@ const Home = () => {
                             <button
                                 onClick={() => setSelectedProcedure(project)}
                                 key={project.id}
-                                className="group text-left bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-blue-500/30 transition-all flex flex-col justify-between"
+                                className="group text-left bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-blue-500/30 transition-all flex flex-col justify-between w-full min-w-0 overflow-hidden"
                             >
-                                <div>
-                                    <div className="flex justify-between items-start mb-4">
-                                        <div className="w-12 h-12 bg-blue-50 dark:bg-blue-500/10 text-blue-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                <div className="w-full min-w-0">
+                                    <div className="flex justify-between items-start gap-4 mb-4 min-w-0">
+                                        <div className="w-12 h-12 shrink-0 bg-blue-50 dark:bg-blue-500/10 text-blue-600 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
                                             <Layers size={24} />
                                         </div>
-                                        <div className="flex flex-col items-end gap-1">
-                                            <span className="px-2 py-1 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 text-[10px] font-bold uppercase rounded-md tracking-wider">
+                                        <div className="flex flex-col items-end gap-1 min-w-0 max-w-[65%]">
+                                            <span className="px-2 py-1 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 text-[10px] font-bold uppercase rounded-md tracking-wider shrink-0">
                                                 Approuvé
                                             </span>
                                             {project.reference && (
-                                                <span className="text-[9px] font-black text-blue-500 uppercase tracking-tighter">{project.reference}</span>
+                                                <span className="text-[9px] font-black text-blue-500 uppercase tracking-tighter max-w-full break-all text-right">{project.reference}</span>
                                             )}
                                         </div>
                                     </div>
-                                    <h3 className="text-xl font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 transition-colors">
+                                    <h3 className="text-xl font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 transition-colors break-words [overflow-wrap:anywhere] [word-break:break-word]">
                                         {project.name}
                                     </h3>
-                                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 line-clamp-3 leading-relaxed">
+                                    <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-2 line-clamp-3 leading-relaxed break-words [overflow-wrap:anywhere] [word-break:break-word]">
                                         {project.description}
                                     </p>
                                 </div>
 
-                                <div className="mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800 flex items-end justify-between text-xs font-medium">
-                                    <div className="flex flex-col gap-2 text-zinc-500 dark:text-zinc-400">
-                                        <div className="flex items-center gap-2">
-                                            <CheckCircle2 size={14} className="text-emerald-500" />
-                                            <span>Validé le : {project.completedAt ? new Date(project.completedAt).toLocaleDateString() : '—'}</span>
+                                <div className="mt-6 pt-6 border-t border-zinc-100 dark:border-zinc-800 flex items-end justify-between gap-3 text-xs font-medium min-w-0">
+                                    <div className="flex flex-col gap-2 text-zinc-500 dark:text-zinc-400 min-w-0 max-w-[75%]">
+                                        <div className="flex items-start gap-2 min-w-0">
+                                            <CheckCircle2 size={14} className="text-emerald-500 shrink-0 mt-0.5" />
+                                            <span className="break-words [overflow-wrap:anywhere]">Validé le : {project.completedAt ? new Date(project.completedAt).toLocaleDateString() : '—'}</span>
                                         </div>
-                                        <div className="flex items-center gap-2">
-                                            <Clock size={14} className="text-purple-500" />
-                                            <span>Diffusé le : {project.diffusedAt ? new Date(project.diffusedAt).toLocaleDateString() : '—'}</span>
+                                        <div className="flex items-start gap-2 min-w-0">
+                                            <Clock size={14} className="text-purple-500 shrink-0 mt-0.5" />
+                                            <span className="break-words [overflow-wrap:anywhere]">Diffusé le : {project.diffusedAt ? new Date(project.diffusedAt).toLocaleDateString() : '—'}</span>
                                         </div>
                                     </div>
-                                    <div className="flex items-center gap-1 text-blue-600 font-bold group-hover:translate-x-1 transition-transform pb-1">
+                                    <div className="flex items-center gap-1 text-blue-600 font-bold group-hover:translate-x-1 transition-transform pb-1 shrink-0">
                                         Consulter
                                         <ArrowRight size={14} />
                                     </div>
@@ -447,36 +458,36 @@ const Home = () => {
                         {/* Contenu Scrollable */}
                         <div className="overflow-y-auto flex-1">
                             <div id="procedure-content" ref={pdfRef} className="w-full max-w-full overflow-hidden p-8 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 pb-2">
-                                <div className="mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-6 flex items-center justify-between">
-                                    <div>
+                                <div className="mb-8 border-b border-zinc-200 dark:border-zinc-800 pb-6 flex items-center justify-between gap-6 min-w-0">
+                                    <div className="min-w-0 flex-1">
                                         <h2 className="text-3xl font-black text-blue-900 dark:text-blue-400 mb-2 break-words [overflow-wrap:anywhere] [word-break:break-word]">{selectedProcedure.name}</h2>
-                                        <p className="text-sm text-zinc-500 font-medium">Référence : {selectedProcedure.reference || `PROC-${selectedProcedure.id?.toString().slice(0, 4)}`} • Approuvé</p>
+                                        <p className="text-sm text-zinc-500 font-medium break-words [overflow-wrap:anywhere] [word-break:break-word]">Référence : {selectedProcedure.reference || `PROC-${selectedProcedure.id?.toString().slice(0, 4)}`} • Approuvé</p>
                                     </div>
-                                    <div className="w-16 h-16 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400">
+                                    <div className="w-16 h-16 shrink-0 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400">
                                         <FileText size={32} />
                                     </div>
                                 </div>
 
-                                <div className="grid grid-cols-2 gap-6 mb-8">
-                                    <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 min-w-0">
+                                    <div className="p-4 min-w-0 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
                                         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-bold uppercase tracking-wider mb-1">Pôle / Structure</p>
-                                        <p className="font-semibold">{selectedProcedure.pole || "Non défini"}</p>
+                                        <p className="font-semibold break-words [overflow-wrap:anywhere] [word-break:break-word]">{selectedProcedure.pole || "Non défini"}</p>
                                     </div>
-                                    <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                                    <div className="p-4 min-w-0 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
                                         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-bold uppercase tracking-wider mb-1">Date de diffusion</p>
-                                        <p className="font-semibold">{selectedProcedure.diffusedAt ? new Date(selectedProcedure.diffusedAt).toLocaleDateString() : "N/A"}</p>
+                                        <p className="font-semibold break-words [overflow-wrap:anywhere]">{selectedProcedure.diffusedAt ? new Date(selectedProcedure.diffusedAt).toLocaleDateString() : "N/A"}</p>
                                     </div>
-                                    <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                                    <div className="p-4 min-w-0 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
                                         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-bold uppercase tracking-wider mb-1">Type de procédure</p>
-                                        <p className="font-semibold">{selectedProcedure.typeDemande || "Standard"}</p>
+                                        <p className="font-semibold break-words [overflow-wrap:anywhere] [word-break:break-word]">{selectedProcedure.typeDemande || "Standard"}</p>
                                     </div>
-                                    <div className="p-4 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
+                                    <div className="p-4 min-w-0 bg-zinc-50 dark:bg-zinc-800/50 rounded-xl border border-zinc-100 dark:border-zinc-800">
                                         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-bold uppercase tracking-wider mb-1">Auteur / Responsable</p>
-                                        <p className="font-semibold">{selectedProcedure.user?.prenom} {selectedProcedure.user?.nom || "Administration"}</p>
+                                        <p className="font-semibold break-words [overflow-wrap:anywhere] [word-break:break-word]">{selectedProcedure.user?.prenom} {selectedProcedure.user?.nom || "Administration"}</p>
                                     </div>
                                 </div>
 
-                                <div className="space-y-4">
+                                <div className="space-y-4 min-w-0">
                                     <h3 className="text-lg font-bold text-zinc-900 dark:text-white border-b border-zinc-200 dark:border-zinc-800 pb-2">Contenu et Description</h3>
                                     <div className="prose prose-sm dark:prose-invert w-full max-w-full min-w-0 text-left text-zinc-700 dark:text-zinc-300 leading-relaxed whitespace-pre-wrap break-words [overflow-wrap:anywhere] [word-break:break-word] min-h-[200px]">
                                         {selectedProcedure.description || "Aucun contenu détaillé n'a été fourni pour cette procédure."}
@@ -534,4 +545,4 @@ const Home = () => {
     );
 };
 
-export default Home; 
+export default Home;
