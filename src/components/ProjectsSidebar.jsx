@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useSelector } from 'react-redux';
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const ProjectSidebar = () => {

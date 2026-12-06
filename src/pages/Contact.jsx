@@ -32,7 +32,7 @@ const Contact = () => {
         toast.loading("Envoi de votre message...");
 
         try {
-            await axios.post("http://localhost:5000/api/contact", form);
+            await axios.post("https://fullstack-production-58fc9774.up.railway.app/api/contact", form);
             toast.dismiss();
             toast.success("Message envoyé avec succès ! ");
             setForm({ nom: "", prenom: "", email: "", phone: "", objet: "", message: "" });

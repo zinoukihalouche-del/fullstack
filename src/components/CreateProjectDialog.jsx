@@ -27,7 +27,7 @@ const CreateProjectDialog = ({ isDialogOpen, setIsDialogOpen, onCreated }) => {
         try {
             setIsSubmitting(true);
 
-            const res = await fetch("http://localhost:5000/api/procedures/fdb", {
+            const res = await fetch("https://fullstack-production-58fc9774.up.railway.app/api/procedures/fdb", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

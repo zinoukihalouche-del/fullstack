@@ -5,7 +5,7 @@ import { Plus, Search, FolderOpen } from "lucide-react";
 import ProjectCard from "../components/ProjectCard";
 import CreateProjectDialog from "../components/CreateProjectDialog";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 export default function Procedure() {

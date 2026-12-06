@@ -31,7 +31,7 @@ const roleStyles = {
     USER: "bg-zinc-50 text-zinc-600 border-zinc-100 dark:bg-zinc-500/10 dark:text-zinc-400 dark:border-zinc-500/20",
 };
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const Users = () => {

@@ -8,7 +8,7 @@ import CreateProjectDialog from "../components/CreateProjectDialog";
 import ProjectCard from "../components/ProjectCard";
 import EditRequestDialog from "../components/EditRequestDialog";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const recupererJeton = () => localStorage.getItem("token");
 
 const TableauDeBord = () => {

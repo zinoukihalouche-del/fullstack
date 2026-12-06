@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { XIcon } from "lucide-react";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const EditRequestDialog = ({ isOpen, setIsOpen, request, onUpdateSuccess }) => {

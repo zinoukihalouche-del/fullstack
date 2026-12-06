@@ -19,7 +19,7 @@ const Messages = () => {
                 const config = {
                     headers: { Authorization: `Bearer ${token}` }
                 };
-                const { data } = await axios.get("http://localhost:5000/api/contact", config);
+                const { data } = await axios.get("https://fullstack-production-58fc9774.up.railway.app/api/contact", config);
                 setMessages(data);
             } catch (error) {
                 console.error(error);
@@ -39,7 +39,7 @@ const Messages = () => {
             const config = {
                 headers: { Authorization: `Bearer ${token}` }
             };
-            await axios.put(`http://localhost:5000/api/contact/${id}/read`, {}, config);
+            await axios.put(`https://fullstack-production-58fc9774.up.railway.app/api/contact/${id}/read`, {}, config);
             setMessages(messages.map(m => m.id === id ? { ...m, isRead: true } : m));
             toast.success("Message marqué comme lu");
         } catch (error) {

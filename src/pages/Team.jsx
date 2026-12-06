@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { Search, Mail, ShieldCheck, Network, Users as UsersIcon } from "lucide-react";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const roleLabels = {

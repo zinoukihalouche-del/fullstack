@@ -25,7 +25,7 @@ import CaptureImg from "../assets/home.jpg";
 import LogoAT from "../assets/algerie_telecom.png";
 import PhaseHistory from "../components/PhaseHistory";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 
 const Home = () => {
     const [selectedPole, setSelectedPole] = useState(null);

@@ -4,7 +4,7 @@ import { User, Lock, Mail, ShieldCheck, Building2 } from "lucide-react";
 import toast from "react-hot-toast";
 import { login } from "../features/authSlice";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const roleLabels = {

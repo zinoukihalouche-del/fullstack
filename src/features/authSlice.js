@@ -5,7 +5,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 export const login = createAsyncThunk(
     "auth/login",
     async ({ email, password }, thunkAPI) => {
-        const res = await fetch("http://localhost:5000/api/users/login", {
+        const res = await fetch("https://fullstack-production-58fc9774.up.railway.app/api/users/login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),

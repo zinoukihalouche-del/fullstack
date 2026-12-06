@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { History } from "lucide-react";
 
-const API = "http://localhost:5000/api";
+const API = "https://fullstack-production-58fc9774.up.railway.app/api";
 const getToken = () => localStorage.getItem("token");
 
 const PhaseHistory = ({ projetId }) => {
